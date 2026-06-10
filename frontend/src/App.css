@@ -1,0 +1,374 @@
+.app-shell {
+  min-height: 100svh;
+}
+
+.app-loading {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.auth-screen,
+.dashboard-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.auth-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 0;
+}
+
+.auth-panel,
+.panel,
+.summary-card,
+.dashboard-hero__panel {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow);
+}
+
+.auth-panel {
+  width: min(100%, 620px);
+  padding: 32px;
+  display: grid;
+  gap: 24px;
+}
+
+.auth-panel__intro h1,
+.dashboard-hero h1 {
+  margin: 0 0 12px;
+}
+
+.auth-panel__intro p,
+.dashboard-hero__copy,
+.section-heading p {
+  color: var(--text);
+}
+
+.auth-form,
+.case-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form label,
+.case-form label,
+.case-card__form label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--text-h);
+}
+
+.auth-form input,
+.auth-form select,
+.case-form input,
+.case-form select,
+.case-form textarea,
+.case-card__form select,
+.case-card__form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.case-form input:focus,
+.case-form select:focus,
+.case-form textarea:focus,
+.case-card__form select:focus,
+.case-card__form textarea:focus {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button--ghost {
+  background: var(--surface);
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.button--danger {
+  background: rgba(210, 56, 56, 0.12);
+  color: #b42318;
+  border-color: rgba(210, 56, 56, 0.2);
+}
+
+.button--full {
+  width: 100%;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dashboard-shell {
+  padding: 32px 0 48px;
+  display: grid;
+  gap: 20px;
+}
+
+.dashboard-hero {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-hero__panel {
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-hero__label {
+  display: block;
+  color: var(--text);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.summary-card {
+  padding: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.summary-card span {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.summary-card strong {
+  color: var(--text-h);
+  font-size: 1.6rem;
+}
+
+.panel {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.panel--form {
+  background: linear-gradient(180deg, rgba(126, 87, 194, 0.06), transparent);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+}
+
+.section-heading h2,
+.case-card h3 {
+  margin: 0;
+}
+
+.case-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.case-form__wide {
+  grid-column: 1 / -1;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.case-card {
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  gap: 14px;
+}
+
+.case-card--editable {
+  border-color: rgba(126, 87, 194, 0.22);
+}
+
+.case-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.case-card__eyebrow {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.case-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: rgba(83, 91, 242, 0.08);
+  color: var(--text-h);
+  font-size: 0.8rem;
+}
+
+.badge--accent {
+  background: rgba(126, 87, 194, 0.12);
+}
+
+.badge--muted {
+  background: rgba(17, 24, 39, 0.04);
+}
+
+.case-card__description,
+.case-card__meta,
+.case-card__lock,
+.section-state {
+  color: var(--text);
+}
+
+.case-card__meta {
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.case-card__form {
+  display: grid;
+  gap: 12px;
+}
+
+.case-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.case-card__actions--split {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case-card__lock {
+  font-size: 0.9rem;
+}
+
+.feedback {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+}
+
+.feedback--success {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.2);
+  color: #166534;
+}
+
+.feedback--error,
+.section-state--error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #991b1b;
+}
+
+.section-state {
+  padding: 12px 0 0;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .dashboard-hero,
+  .section-heading,
+  .summary-grid,
+  .case-form {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .section-heading {
+    align-items: start;
+  }
+
+  .case-card__header,
+  .case-card__actions--split {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-panel,
+  .panel,
+  .dashboard-hero__panel {
+    padding: 20px;
+  }
+
+  .dashboard-shell,
+  .auth-screen {
+    width: min(100%, calc(100% - 20px));
+  }
+}

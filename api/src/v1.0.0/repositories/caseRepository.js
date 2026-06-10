@@ -12,17 +12,17 @@ async function fetchCases() {
                 c.title,
                 c.description,
                 p.priority_id,
-                p.priority,
+                p.priority_name AS priority,
                 s.status_id,
-                s.status,
-                r.role_id AS department,
-                r.role,
+                s.status_name AS status,
+                r.role_id,
+                r.role_name AS department,
                 c.fix
                 FROM \`case\` c
                 LEFT JOIN priority p ON c.priority = p.priority_id
                 LEFT JOIN status s ON c.status = s.status_id
                 LEFT JOIN role r ON c.department = r.role_id
-                WHERE c.status IS NOT 3
+                WHERE c.status <> 3
                 ORDER BY p.priority_id DESC
         `);
 
@@ -42,11 +42,11 @@ async function fetchClosedCases() {
                 c.title,
                 c.description,
                 p.priority_id,
-                p.priority,
+                p.priority_name AS priority,
                 s.status_id,
-                s.status,
-                r.role_id,
-                r.role AS department,
+                s.status_name AS status,
+                r.role_id AS department_id,
+                r.role_name AS department,
                 c.fix
                 FROM \`case\` c
                 LEFT JOIN priority p ON c.priority = p.priority_id
@@ -71,11 +71,11 @@ async function fetchCaseById(caseId) {
                 c.title,
                 c.description,
                 p.priority_id,
-                p.priority,
+                p.priority_name AS priority,
                 s.status_id,
-                s.status,
-                r.role_id,
-                r.role AS department,
+                s.status_name AS status,
+                r.role_id AS department_id,
+                r.role_name AS department,
                 c.fix
                 FROM \`case\` c
                 LEFT JOIN priority p ON c.priority = p.priority_id
@@ -99,11 +99,11 @@ async function fetchCasesByDepartment(departmentId) {
                 c.title,
                 c.description,
                 p.priority_id,
-                p.priority,
+                p.priority_name AS priority,
                 s.status_id,
-                s.status,
-                r.role_id,
-                r.role AS department,
+                s.status_name AS status,
+                r.role_id AS department_id,
+                r.role_name AS department,
                 c.fix
                 FROM \`case\` c
                 LEFT JOIN priority p ON c.priority = p.priority_id
